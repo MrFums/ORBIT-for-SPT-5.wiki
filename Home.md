@@ -1,0 +1,91 @@
+<p align="center"><img src="https://raw.githubusercontent.com/MrFums/ORBIT-for-SPT-5/main/branding/orbit-5.0-logo.webp" width="130" alt="ORBIT for SPT 5"></p>
+
+# ORBIT for SPT 5
+
+**Objective-driven Raid Bot Intelligence Tactics** gives bots plans for their raid: travel as a squad, search useful places, loot, upgrade equipment and leave through an extract. Ghost Mode keeps distant activity running while reducing the cost of the bots' physical simulation.
+
+This guide covers **ORBIT for SPT 5, version 1.0.0**. It is based on [Chazut's ORBIT wiki](https://github.com/Chazut/ORBIT/wiki) and changed wherever the 5.0 version works differently. If you play on SPT 4.1, use Chazut's wiki instead.
+
+## Start here
+
+| I want to... | Read this |
+|---|---|
+| Install or update ORBIT, or come from 4.1 | [Installation and updating](Installation-and-updating) |
+| Set up my first raid | [Quick start](Quick-start) |
+| Understand the web UI and F12 | [Configuration guide](Configuration-guide) |
+| Find a setting and its default | [Settings reference](Settings-reference) |
+| Check another mod | [Compatibility](Compatibility) |
+| Fix a problem or send a report | [Troubleshooting](Troubleshooting) and [Debug reports](Debug-reports-and-Raid-Review) |
+| Make and share a preset | [Presets and addons](Presets-and-addons) |
+| Add a room for bots to rush | [Door capture](Door-capture) |
+| Find built-in Rush candidates | [Map and Rush catalogue](Map-and-rush-catalogue) |
+| Understand the implementation | [Technical architecture](Technical-architecture) and the deep dive on each feature page |
+| Learn about the developer, AI usage and ORBIT's origins | [About ORBIT](About-ORBIT) |
+
+## Feature guide
+
+| System | What it does |
+|---|---|
+| [Bot control and factions](Bot-control-and-factions) | Decide which bots ORBIT directs and which keep their original behaviour. |
+| [Personalities](Personalities) | Use SAIN personalities, when SAIN is installed, to vary goals, looting, travel and extraction. |
+| [Objectives](Objectives) | Choose quest visits, kill hotspots, loot areas and special objectives. |
+| [Squads and travel](Squads-and-travel) | Split nearby tasks, cover a looter, rally to danger and choose travel styles. |
+| [Looting](Looting) | Search containers, collect loose loot and loot bodies with value and capacity rules. |
+| [Equipment upgrades](Equipment-upgrades) | Compare and equip useful weapons, armour and carrying equipment. |
+| [Extraction](Extraction) | Leave for loot, time, completed goals or a wounded emergency. |
+| [Rush objectives](Rush-objectives) | Rush spawn sectors, boss sites, rooms or custom destinations. |
+| [Sniper objectives](Sniper-objectives) | Send a suitable scoped PMC to a firing post while squadmates cover. |
+| [Ambush and camping](Ambush-and-camping) | Hold kill hotspots or camp an extract after other goals. |
+| [Airdrops](Airdrops) | Approach a falling crate, cover it, loot it and resume the raid. |
+| [Multi-step operations](Multi-step-operations) | Use power, switches, doors and readers to reach special loot or exits. |
+| [Ghost Mode](Ghost-mode) | Sleep distant bodies, keep supported activity running and wake safely. |
+| [Native Ghost behaviour](Native-ghost-behaviour) | Keep bots ORBIT does not control moving while asleep. |
+| [Ghost combat and vision](Ghost-combat-and-vision) | Resolve distant encounters with visibility, equipment, wounds and casualties. |
+| [Ghost hearing](Ghost-hearing) | Let eligible groups investigate real and simulated gunfire. |
+| [Zones and map settings](Zones-and-map-settings) | Tune attraction, repulsion, floors, bot filters and map overrides. |
+| [Doors and navigation](Doors-and-navigation) | Route through doors and padlocks, and recover from failed or interrupted movement. |
+| [Fika](Fika) | Synchronize supported Ghost audio, door and switch operations across clients. |
+| [Performance](Performance) | Understand CPU savings and measure frame-time problems. |
+
+## What ORBIT does not do
+
+ORBIT does not spawn bots, choose their initial loadouts, change spawn waves or complete the human player's quests. SAIN or the native AI still handles awake aiming, shooting and ordinary combat decisions. ORBIT's simulated Ghost fights are a separate system. The sniper feature has a limited post-retention integration, explained on its page.
+
+There is no promise of a fixed FPS gain or universal compatibility with every mod. The [compatibility page](Compatibility) separates direct integrations, ordinary coexistence and overlapping systems.
+
+## What is different from the 4.1 version
+
+- SAIN is optional. BigBrain 2.0.0 and Pathing Fixes are required.
+- Black Division and RUAF are supported as [base-game factions](Bot-control-and-factions).
+- Bots can shoot off [padlocks](Doors-and-navigation).
+- PMC squads can power and use the [Labs exits](Extraction), and sometimes [turn the lights off](Multi-step-operations).
+- [Freecam](Fika) wakes the bots around it on the PC hosting the raid.
+- There is one entry per map. 4.1 settings, presets and zones [carry over](Installation-and-updating#coming-from-spt-41).
+- ORBIT stays off on Icebreaker, Terminal and the tutorial.
+
+The full list is in the [changelog](https://github.com/MrFums/ORBIT-for-SPT-5/blob/main/CHANGELOG.md).
+
+## Project links
+
+- [GitHub repository](https://github.com/MrFums/ORBIT-for-SPT-5)
+- [Releases](https://github.com/MrFums/ORBIT-for-SPT-5/releases)
+- [Issues](https://github.com/MrFums/ORBIT-for-SPT-5/issues), for anything on SPT 5.0
+- [Pathing Fixes](https://github.com/MrFums/PathingFixes-SPT5)
+- [Chazut's ORBIT for SPT 4.1](https://github.com/Chazut/ORBIT)
+- [About ORBIT, project history and credits](About-ORBIT)
+- [License](https://github.com/MrFums/ORBIT-for-SPT-5/blob/main/LICENSE)
+
+## Terms used here
+
+**Awake** means the physical bot is active. **Ghost** means ORBIT has put its body to sleep. **Native** or **Vanilla** means the game's own AI chooses its behaviour. That is separate from sleeping: a native bot can still be in Ghost.
+
+**Main objective** is a squad's larger goal. **Point of interest (POI)** is a smaller destination such as a container or a patrol point. **PlayerScav** in settings means an AI bot marked as a simulated player scav, not the human playing a scav raid.
+
+## Source references
+
+These are the files behind this page.
+
+- [Orbit/Plugin.cs](https://github.com/MrFums/ORBIT-for-SPT-5/blob/main/Orbit/Plugin.cs)
+- [Orbit.Server/ModMetadata.cs](https://github.com/MrFums/ORBIT-for-SPT-5/blob/main/Orbit.Server/ModMetadata.cs)
+- [Orbit/Core/OrbitManager.cs](https://github.com/MrFums/ORBIT-for-SPT-5/blob/main/Orbit/Core/OrbitManager.cs)
+
